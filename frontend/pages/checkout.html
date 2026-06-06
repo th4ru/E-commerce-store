@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - E-Commerce Store</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <a href="index.html">
+                    <span class="logo-icon">🛍️</span>
+                    E-Store
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="cart.html" class="nav-link">🛒 Cart</a>
+                </li>
+                <li class="nav-item">
+                    <a href="order-history.html" class="nav-link">My Orders</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <h1 class="page-title">Checkout</h1>
+
+            <div class="checkout-container">
+                <!-- Shipping Information -->
+                <div class="checkout-form-section">
+                    <form id="checkoutForm" class="checkout-form">
+                        <div class="form-section">
+                            <h2>Shipping Information</h2>
+                            
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input 
+                                    type="text" 
+                                    id="fullName" 
+                                    placeholder="Enter your full name" 
+                                    readonly
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    placeholder="Enter your email" 
+                                    readonly
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="shipping_address">Shipping Address</label>
+                                <textarea 
+                                    id="shipping_address" 
+                                    placeholder="Enter your complete shipping address" 
+                                    rows="4" 
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+                            <a href="cart.html" class="btn btn-secondary btn-block">Back to Cart</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="checkout-summary-section">
+                    <div class="order-summary">
+                        <h2>Order Summary</h2>
+                        
+                        <div id="orderItems" class="order-items">
+                            <!-- Order items will be loaded here -->
+                            <div class="loading">Loading order items...</div>
+                        </div>
+
+                        <div class="summary-divider"></div>
+                        
+                        <div class="summary-item">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span>Shipping:</span>
+                            <span>Free</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span>Tax:</span>
+                            <span id="tax">$0.00</span>
+                        </div>
+
+                        <div class="summary-divider"></div>
+                        
+                        <div class="summary-item total">
+                            <span>Total Amount:</span>
+                            <span id="total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-icon">✓</div>
+            <h2>Order Placed Successfully!</h2>
+            <p id="orderConfirmation"></p>
+            <p>Thank you for your purchase. You can track your order in the order history.</p>
+            <a href="order-history.html" class="btn btn-primary">View Orders</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>E-Store provides quality products with fast shipping and excellent customer service.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 E-Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>
