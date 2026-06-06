@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0; URL=pages/index.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Store - Redirecting</title>
+</head>
+<body>
+  <p>Redirecting to <a href="pages/index.html">E-Store Home</a>...</p>
+  <script>
+    // Fallback redirect
+    if (location.pathname === '/' || location.pathname === '/index.html') {
+      location.replace('pages/index.html');
+    }
+  </script>
+</body>
+</html>
