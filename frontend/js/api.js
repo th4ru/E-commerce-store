@@ -1,9 +1,6 @@
 // js/api.js - API Communication Module
 const API_BASE_URL = 'http://localhost:5000/api';
 
-/**
- * Generic API request handler
- */
 async function apiRequest(endpoint, method = 'GET', data = null) {
   try {
     const token = localStorage.getItem('token');

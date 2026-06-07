@@ -19,9 +19,13 @@ async function loadProducts(filters = {}) {
     } else {
       productsList.innerHTML = '<p class="error">Failed to load products</p>';
     }
-  } catch (error) {
-    console.error('Error loading products:', error);
-  }
+    } catch (error) {
+      console.error('Error loading products:', error);
+      const productsList = document.getElementById('productsList');
+      if (productsList) {
+        productsList.innerHTML = '<p class="error">Error loading products. Please refresh the page.</p>';
+      }
+    }
 }
 
 function displayProducts(products) {
@@ -32,7 +36,9 @@ function displayProducts(products) {
     return;
   }
 
-  productsList.innerHTML = products.map(product => `
+  productsList.innerHTML = products.map(product => {
+    const price = Number(product.price) || 0;
+    return `
     <div class="product-card">
       <div class="product-image">
         <img src="${product.image_url}" alt="${product.name}" loading="lazy">
@@ -42,7 +48,7 @@ function displayProducts(products) {
         <h3 class="product-name">${product.name}</h3>
         <p class="product-description">${product.description.substring(0, 60)}...</p>
         <div class="product-footer">
-          <span class="product-price">$${product.price.toFixed(2)}</span>
+          <span class="product-price">$${price.toFixed(2)}</span>
           <span class="product-stock ${product.stock > 0 ? 'in-stock' : 'out-of-stock'}">
             ${product.stock > 0 ? 'In Stock' : 'Out of Stock'}
           </span>
@@ -55,7 +61,8 @@ function displayProducts(products) {
         </div>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 async function loadCategories() {

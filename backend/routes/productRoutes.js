@@ -14,10 +14,13 @@ const router = express.Router();
 router.get('/', optionalToken, productController.getAllProducts);
 
 // Get product by ID
-router.get('/:id', optionalToken, productController.getProductById);
-
 // Get all categories
+// NOTE: Keep this above the '/:id' param route so 'categories' isn't
+// interpreted as an ID by the param route.
 router.get('/categories', productController.getCategories);
+
+// Get product by ID
+router.get('/:id', optionalToken, productController.getProductById);
 
 /**
  * Protected Routes (admin only)
