@@ -35,7 +35,7 @@ function displayCartItems(items) {
   cartItemsDiv.innerHTML = items.map(item => `
     <div class="cart-item">
       <div class="cart-item-image">
-        <img src="${item.image_url}" alt="${item.name}">
+        <img src="${item.image_url}" alt="${item.name}" onerror="this.onerror=null;this.src='https://via.placeholder.com/120?text=No+Image';">
       </div>
       <div class="cart-item-details">
         <h3>${item.name}</h3>

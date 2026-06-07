@@ -41,7 +41,7 @@ function displayProducts(products) {
     return `
     <div class="product-card">
       <div class="product-image">
-        <img src="${product.image_url}" alt="${product.name}" loading="lazy">
+        <img src="${product.image_url}" alt="${product.name}" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/500?text=No+Image';">
       </div>
       <div class="product-info">
         <div class="product-category">${product.category}</div>

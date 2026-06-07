@@ -93,7 +93,7 @@ function displayOrderDetail(order) {
     return `
     <div class="detail-item">
       <div class="item-image">
-        <img src="${item.image_url}" alt="${item.name}">
+        <img src="${item.image_url}" alt="${item.name}" onerror="this.onerror=null;this.src='https://via.placeholder.com/120?text=No+Image';">
       </div>
       <div class="item-info">
         <h4>${item.name}</h4>

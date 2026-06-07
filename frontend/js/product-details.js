@@ -37,7 +37,7 @@ function displayProductDetails(product) {
   container.innerHTML = `
     <div class="product-details-container">
       <div class="product-details-image">
-        <img src="${product.image_url}" alt="${product.name}">
+        <img src="${product.image_url}" alt="${product.name}" onerror="this.onerror=null;this.src='https://via.placeholder.com/800x600?text=No+Image';">
       </div>
       <div class="product-details-info">
         <div class="product-details-category">${product.category}</div>
@@ -123,7 +123,7 @@ function displayRelatedProducts(products) {
   container.innerHTML = products.map(product => `
     <div class="product-card">
       <div class="product-image">
-        <img src="${product.image_url}" alt="${product.name}">
+        <img src="${product.image_url}" alt="${product.name}" onerror="this.onerror=null;this.src='https://via.placeholder.com/500?text=No+Image';">
       </div>
       <div class="product-info">
         <h3 class="product-name">${product.name}</h3>
