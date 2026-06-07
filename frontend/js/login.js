@@ -55,15 +55,31 @@ function toggleAdminMode() {
   const title = document.querySelector('h1');
   const btn = document.getElementById('adminLoginBtn');
   const form = document.getElementById('loginForm');
+  const submitButton = form.querySelector('button[type="submit"]');
+  const errorDiv = document.getElementById('errorMessage');
+  const successDiv = document.getElementById('successMessage');
+
+  if (errorDiv) {
+    errorDiv.style.display = 'none';
+  }
+  if (successDiv) {
+    successDiv.style.display = 'none';
+  }
 
   if (isAdminMode) {
     title.textContent = 'Admin Login';
-    btn.textContent = 'Login as Customer';
-    form.style.opacity = '0.5';
+    btn.textContent = 'Switch to Customer Login';
+    if (submitButton) {
+      submitButton.textContent = 'Login as Admin';
+    }
+    form.classList.add('admin-mode');
   } else {
     title.textContent = 'Login';
     btn.textContent = 'Login as Admin';
-    form.style.opacity = '1';
+    if (submitButton) {
+      submitButton.textContent = 'Login';
+    }
+    form.classList.remove('admin-mode');
   }
 }
 
