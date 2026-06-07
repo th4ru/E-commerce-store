@@ -47,24 +47,28 @@ function displayOrderItems(items) {
     return;
   }
 
-  container.innerHTML = items.map(item => `
+  container.innerHTML = items.map(item => {
+    const price = Number(item.price) || 0;
+    const quantity = Number(item.quantity) || 0;
+    return `
     <div class="order-item">
       <div class="order-item-image">
         <img src="${item.image_url}" alt="${item.name}">
       </div>
       <div class="order-item-details">
         <h4>${item.name}</h4>
-        <span class="quantity">Qty: ${item.quantity}</span>
+        <span class="quantity">Qty: ${quantity}</span>
       </div>
       <div class="order-item-price">
-        $${(item.quantity * item.price).toFixed(2)}
+        $${(quantity * price).toFixed(2)}
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function updateOrderSummary(total) {
-  const subtotal = total;
+  const subtotal = Number(total) || 0;
   const tax = subtotal * 0.1;
   const grandTotal = subtotal + tax;
 

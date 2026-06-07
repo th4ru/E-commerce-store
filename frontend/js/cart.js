@@ -39,7 +39,7 @@ function displayCartItems(items) {
       </div>
       <div class="cart-item-details">
         <h3>${item.name}</h3>
-        <p class="price">$${item.price.toFixed(2)}</p>
+        <p class="price">$${(Number(item.price) || 0).toFixed(2)}</p>
       </div>
       <div class="cart-item-quantity">
         <button onclick="updateQuantity(${item.product_id}, ${item.quantity - 1})">-</button>
@@ -47,7 +47,7 @@ function displayCartItems(items) {
         <button onclick="updateQuantity(${item.product_id}, ${item.quantity + 1}, ${item.stock})">+</button>
       </div>
       <div class="cart-item-total">
-        $${(item.quantity * item.price).toFixed(2)}
+        $${(item.quantity * (Number(item.price) || 0)).toFixed(2)}
       </div>
       <button onclick="removeItem(${item.product_id})" class="cart-item-remove">Remove</button>
     </div>
@@ -66,7 +66,7 @@ function showEmptyCart() {
 }
 
 function updateCartSummary(total) {
-  const subtotal = total;
+  const subtotal = Number(total) || 0;
   const tax = subtotal * 0.1; // 10% tax
   const grandTotal = subtotal + tax;
 

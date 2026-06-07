@@ -44,7 +44,7 @@ function displayProductDetails(product) {
         <h1 class="product-details-title">${product.name}</h1>
         
         <div class="product-details-price">
-          <span class="price">$${product.price.toFixed(2)}</span>
+          <span class="price">$${(Number(product.price) || 0).toFixed(2)}</span>
           <span class="stock ${product.stock > 0 ? 'in-stock' : 'out-of-stock'}">
             ${product.stock > 0 ? `${product.stock} in stock` : 'Out of Stock'}
           </span>
@@ -127,7 +127,7 @@ function displayRelatedProducts(products) {
       </div>
       <div class="product-info">
         <h3 class="product-name">${product.name}</h3>
-        <span class="product-price">$${product.price.toFixed(2)}</span>
+        <span class="product-price">$${(Number(product.price) || 0).toFixed(2)}</span>
         <button onclick="goToProduct(${product.id})" class="btn btn-secondary btn-small">View</button>
       </div>
     </div>

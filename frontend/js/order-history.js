@@ -7,29 +7,42 @@ document.addEventListener('DOMContentLoaded', async () => {
 async function loadUserOrders() {
   try {
     const response = await getUserOrders();
+    const ordersList = document.getElementById('ordersList');
+    const emptyOrders = document.getElementById('emptyOrders');
 
-    if (response.success && response.orders) {
-      if (response.orders.length === 0) {
-        document.getElementById('ordersList').style.display = 'none';
-        document.getElementById('emptyOrders').style.display = 'block';
-      } else {
-        displayOrders(response.orders);
-      }
+    if (!response.success) {
+      ordersList.innerHTML = `<div class="error-message">${response.message || 'Unable to load your orders at this time.'}</div>`;
+      return;
+    }
+
+    if (response.orders && response.orders.length > 0) {
+      ordersList.style.display = 'block';
+      emptyOrders.style.display = 'none';
+      displayOrders(response.orders);
+    } else {
+      ordersList.style.display = 'none';
+      emptyOrders.style.display = 'block';
     }
   } catch (error) {
     console.error('Error loading orders:', error);
+    document.getElementById('ordersList').innerHTML = `<div class="error-message">Error loading orders. Please try again later.</div>`;
   }
 }
 
 function displayOrders(orders) {
   const container = document.getElementById('ordersList');
 
-  container.innerHTML = orders.map(order => `
+  container.innerHTML = orders.map(order => {
+    const totalAmount = Number(order.total_amount) || 0;
+    const itemCount = Array.isArray(order.items) ? order.items.length : 0;
+    const status = order.status || 'pending';
+
+    return `
     <div class="order-card">
       <div class="order-header">
         <div class="order-id">Order #${order.id}</div>
         <div class="order-status">
-          <span class="status-badge status-${order.status}">${order.status.toUpperCase()}</span>
+          <span class="status-badge status-${status}">${status.toUpperCase()}</span>
         </div>
       </div>
       <div class="order-details">
@@ -39,21 +52,22 @@ function displayOrders(orders) {
         </div>
         <div class="detail-row">
           <span class="label">Total:</span>
-          <span class="value">$${order.total_amount.toFixed(2)}</span>
+          <span class="value">$${totalAmount.toFixed(2)}</span>
         </div>
         <div class="detail-row">
           <span class="label">Items:</span>
-          <span class="value">${order.items ? order.items.length : 0} item(s)</span>
+          <span class="value">${itemCount} item(s)</span>
         </div>
       </div>
       <div class="order-actions">
         <button onclick="viewOrderDetails(${order.id})" class="btn btn-secondary">View Details</button>
-        ${order.status === 'pending' || order.status === 'confirmed' ? `
+        ${status === 'pending' || status === 'confirmed' ? `
           <button onclick="cancelUserOrder(${order.id})" class="btn btn-outline">Cancel Order</button>
         ` : ''}
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 async function viewOrderDetails(orderId) {
@@ -71,21 +85,29 @@ async function viewOrderDetails(orderId) {
 
 function displayOrderDetail(order) {
   const container = document.getElementById('orderDetail');
+  const items = Array.isArray(order.items) ? order.items : [];
 
-  const itemsHtml = order.items.map(item => `
+  const itemsHtml = items.map(item => {
+    const price = Number(item.price) || 0;
+    const quantity = Number(item.quantity) || 0;
+    return `
     <div class="detail-item">
       <div class="item-image">
         <img src="${item.image_url}" alt="${item.name}">
       </div>
       <div class="item-info">
         <h4>${item.name}</h4>
-        <p>Quantity: ${item.quantity} x $${item.price.toFixed(2)}</p>
+        <p>Quantity: ${quantity} x $${price.toFixed(2)}</p>
       </div>
       <div class="item-total">
-        $${(item.quantity * item.price).toFixed(2)}
+        $${(quantity * price).toFixed(2)}
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
+
+  const totalAmount = Number(order.total_amount) || 0;
+  const status = order.status || 'pending';
 
   container.innerHTML = `
     <div class="order-detail-content">
@@ -97,7 +119,7 @@ function displayOrderDetail(order) {
         </div>
         <div class="detail-row">
           <span class="label">Status:</span>
-          <span class="value"><strong class="status-${order.status}">${order.status.toUpperCase()}</strong></span>
+          <span class="value"><strong class="status-${status}">${status.toUpperCase()}</strong></span>
         </div>
         <div class="detail-row">
           <span class="label">Order Date:</span>
@@ -107,7 +129,7 @@ function displayOrderDetail(order) {
 
       <div class="detail-section">
         <h3>Shipping Address</h3>
-        <p>${order.shipping_address}</p>
+        <p>${order.shipping_address || 'Not provided'}</p>
       </div>
 
       <div class="detail-section">
@@ -119,7 +141,7 @@ function displayOrderDetail(order) {
         <h3>Order Total</h3>
         <div class="detail-row">
           <span class="label">Total Amount:</span>
-          <span class="value"><strong>$${order.total_amount.toFixed(2)}</strong></span>
+          <span class="value"><strong>$${totalAmount.toFixed(2)}</strong></span>
         </div>
       </div>
     </div>

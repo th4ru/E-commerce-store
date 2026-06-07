@@ -147,18 +147,23 @@ async function loadOrders() {
 function displayOrdersTable(orders) {
   const tbody = document.getElementById('ordersTableBody');
 
-  tbody.innerHTML = orders.map(order => `
+  tbody.innerHTML = orders.map(order => {
+    const totalAmount = Number(order.total_amount) || 0;
+    const status = order.status || 'pending';
+
+    return `
     <tr>
       <td>#${order.id}</td>
       <td>${order.full_name}</td>
-      <td>$${order.total_amount.toFixed(2)}</td>
-      <td><span class="status-badge status-${order.status}">${order.status}</span></td>
+      <td>$${totalAmount.toFixed(2)}</td>
+      <td><span class="status-badge status-${status}">${status}</span></td>
       <td>${new Date(order.created_at).toLocaleDateString()}</td>
       <td class="actions">
-        <button onclick="openOrderStatus(${order.id}, '${order.status}')" class="btn btn-secondary btn-small">Update Status</button>
+        <button onclick="openOrderStatus(${order.id}, '${status}')" class="btn btn-secondary btn-small">Update Status</button>
       </td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function openOrderStatus(orderId, currentStatus) {
