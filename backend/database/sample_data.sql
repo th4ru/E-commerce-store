@@ -11,10 +11,10 @@ USE ecommerce_db;
 -- Note: In production, these would be bcrypt hashed
 
 INSERT INTO users (full_name, email, password, role) VALUES
-('Admin User', 'admin@ecommerce.com', '$2a$10$5gPfOyE3j2.5/U5DPgKYAuK7k1Km6VoRzBJuMV8X6K8X3Z5qKBBjq', 'admin'),
-('John Doe', 'john@example.com', '$2a$10$5gPfOyE3j2.5/U5DPgKYAuK7k1Km6VoRzBJuMV8X6K8X3Z5qKBBjq', 'customer'),
-('Jane Smith', 'jane@example.com', '$2a$10$5gPfOyE3j2.5/U5DPgKYAuK7k1Km6VoRzBJuMV8X6K8X3Z5qKBBjq', 'customer'),
-('Mike Johnson', 'mike@example.com', '$2a$10$5gPfOyE3j2.5/U5DPgKYAuK7k1Km6VoRzBJuMV8X6K8X3Z5qKBBjq', 'customer');
+('Admin User', 'admin@ecommerce.com', '$2a$10$wkSbAW7ljhFyPCDnpWvGU.nct3qOtcAQftWpzMFMLat7N8gp1uBma', 'admin'),
+('John Doe', 'john@example.com', '$2a$10$wkSbAW7ljhFyPCDnpWvGU.nct3qOtcAQftWpzMFMLat7N8gp1uBma', 'customer'),
+('Jane Smith', 'jane@example.com', '$2a$10$wkSbAW7ljhFyPCDnpWvGU.nct3qOtcAQftWpzMFMLat7N8gp1uBma', 'customer'),
+('Mike Johnson', 'mike@example.com', '$2a$10$wkSbAW7ljhFyPCDnpWvGU.nct3qOtcAQftWpzMFMLat7N8gp1uBma', 'customer');
 
 -- ============================================
 -- Insert Sample Products - Electronics

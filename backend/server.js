@@ -1,6 +1,7 @@
 // server.js - Main Express Server
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 require('dotenv').config();
 
 // Import routes
@@ -19,6 +20,13 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Serve frontend static files
+const frontendPath = path.join(__dirname, '../frontend');
+app.use(express.static(frontendPath));
+app.get('/', (req, res) => {
+  return res.sendFile(path.join(frontendPath, 'pages', 'index.html'));
+});
 
 // Logging middleware
 app.use((req, res, next) => {
